@@ -1,0 +1,4 @@
+import { sveltekit } from '@sveltejs/kit/vite';
+import adapter from '@sveltejs/adapter-node';
+import tailwindcss from '@tailwindcss/vite';
+export default { test: { include: ["tests/**/*.test.ts"] }, plugins: [tailwindcss(), sveltekit({ adapter: adapter(), csp: { mode: 'auto', directives: { 'default-src': ['self'], 'script-src': ['self', 'https://www.googletagmanager.com', 'https://connect.facebook.net'], 'connect-src': ['self', 'https://*.google-analytics.com', 'https://*.googletagmanager.com', 'https://www.facebook.com'], 'style-src': ['self', 'unsafe-inline'], 'img-src': ['self', 'data:', 'https://*.google-analytics.com', 'https://www.facebook.com'], 'frame-src': ['https://www.youtube-nocookie.com', 'https://www.youtube.com'], 'object-src': ['none'], 'frame-ancestors': ['none'], 'form-action': ['self'], 'base-uri': ['self'] } } })] };

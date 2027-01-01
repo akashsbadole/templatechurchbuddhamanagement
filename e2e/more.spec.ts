@@ -1,0 +1,30 @@
+import { test, expect } from '@playwright/test';
+
+test('donation, refund, report, event wording and unverified messaging', async ({ page }, info) => {
+	const slug = `more-${info.project.name}`;
+	await page.goto('/');
+	const form = page.locator('form[action="?/signup"]');
+	await form.getByPlaceholder('Name').fill('More');
+	await form.getByPlaceholder('web-address').fill(slug);
+	await form.getByLabel('Type').selectOption('vihar');
+	await form.getByPlaceholder('Email').fill(`${slug}@x.in`);
+	await form.getByPlaceholder('Password (10+)').fill('longpassword1');
+	await form.getByRole('checkbox').check();
+	await form.getByRole('button', { name: 'Create' }).click();
+	await page.waitForURL(`**/${slug}/studio/template`);
+	await page.goto(`/${slug}/donations`);
+	await expect(page.getByRole('link', { name: 'Dana', exact: true })).toBeVisible();
+	await page.getByPlaceholder('Donor').fill('Asha');
+	await page.getByPlaceholder('Amount').fill('100');
+	await page.getByRole('button', { name: 'Record' }).click();
+	await page.goto(`/${slug}/reports`);
+	await expect(page.getByTestId('totals')).toContainText('net 100');
+	await page.getByPlaceholder('Refund reason').fill('duplicate');
+	page.on('dialog', (d) => d.accept());
+	await page.getByRole('button', { name: 'Refund', exact: true }).click();
+	await expect(page.getByTestId('totals')).toContainText('net 0');
+	await page.goto(`/${slug}/messages`);
+	await page.getByLabel('Message', { exact: true }).fill('hello');
+	await page.getByRole('button', { name: 'Send' }).click();
+	await expect(page.getByRole('alert')).toContainText('Verify your email');
+});

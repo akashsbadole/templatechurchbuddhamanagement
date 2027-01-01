@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@theme { --color-ink: #1c1b3a; --color-lamp: #e8a33d; --color-stone: #f4f1ea; --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+@layer components {
+	.app :is(input:not([type=checkbox], [type=range], [type=color]), select, textarea) { @apply min-h-11 w-full min-w-0 rounded-lg border border-stone-300 bg-white px-3 sm:w-auto sm:flex-1; }
+	.app button { @apply min-h-11 rounded-lg bg-ink px-4 font-medium text-white hover:opacity-90; }
+	.app form { @apply flex flex-wrap items-center gap-2 rounded-xl bg-white p-3 shadow-sm; }
+	.app nav form { @apply bg-transparent p-0 shadow-none; }
+	.app h1 { @apply font-display text-3xl; }
+	.app h2 { @apply font-display text-xl; }
+	.app :is(p, li, figcaption) { @apply break-words; }
+}
+:focus-visible { outline: 3px solid var(--color-lamp); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+	.rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+	@supports (animation-timeline: view()) {
+		.reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+	}
+	.lift { transition: translate .3s; }
+	.lift:hover { translate: 0 -8px; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }

@@ -1,0 +1,10 @@
+node_modules
+build
+.svelte-kit
+*.db
+.env
+backups
+test-results
+playwright-report
+shots
+demo-output
